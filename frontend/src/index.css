@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: #000;
+  color: #FFD700;
+  min-height: 100vh;
+  background-image: radial-gradient(circle, rgba(255,215,0,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Star Wars Theme */
+:root {
+  --jedi-yellow: #FFD700;
+  --sith-red: #CC0000;
+  --space-black: #000;
+  --light-saber-blue: #00D9FF;
+  --light-saber-green: #00FF41;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lightsaber {
+  0%, 100% {
+    text-shadow: 0 0 10px var(--jedi-yellow);
+  }
+  50% {
+    text-shadow: 0 0 20px var(--jedi-yellow), 0 0 40px var(--jedi-yellow);
+  }
+}
+
+@keyframes hyperspace {
+  0% {
+    transform: translateZ(0);
+  }
+  100% {
+    transform: translateZ(100px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-lightsaber {
+  animation: lightsaber 1.5s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--jedi-yellow);
+  border: 2px solid var(--light-saber-blue);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--light-saber-green);
+}
+
+/* Input styles */
+input, textarea, select {
+  font-family: 'Orbitron', sans-serif;
+  background: #1a1a1a;
+  border: 2px solid var(--jedi-yellow);
+  color: var(--jedi-yellow);
+  padding: 8px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 5px rgba(255, 215, 0, 0.2);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: inset 0 0 10px var(--jedi-yellow), 0 0 15px var(--jedi-yellow);
+  background: #0a0a0a;
+}
+
+/* Card styles */
+.star-wars-card {
+  background: #0a0a0a;
+  border: 2px solid var(--jedi-yellow);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.star-wars-card:hover {
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--jedi-yellow);
+  text-shadow: 0 0 10px var(--jedi-yellow);
+  letter-spacing: 2px;
+}
+
+button {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Neon glow */
+.neon-glow {
+  color: var(--jedi-yellow);
+  text-shadow: 0 0 7px #fff, 0 0 10px var(--jedi-yellow), 0 0 21px var(--jedi-yellow), 0 0 42px var(--jedi-yellow);
+}
